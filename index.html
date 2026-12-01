@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Una versión editorial y dinámica inspirada en el universo visual de Patricia Faure.">
+  <title>Patricia Faure — Fine Art Photography</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Capa usada por las transiciones de navegación. -->
+  <div class="page-transition" aria-hidden="true"></div>
+
+  <aside class="announcement" aria-label="Anuncio">
+    <div class="announcement__track">
+      <p>Welcome into my world</p>
+      <p>Complimentary shipping from €500*</p>
+    </div>
+    <button class="announcement__close" type="button" aria-label="Cerrar anuncio">×</button>
+  </aside>
+
+  <!-- Cabecera fija: la versión móvil reutiliza el mismo contenido en un panel completo. -->
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Patricia Faure, inicio">
+      <img src="assets/header-logo.png" alt="">
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <div class="desktop-nav__group">
+        <a href="#gifts">New arrival</a>
+        <a href="#collections">Photographies</a>
+        <a href="#collections">Collections</a>
+      </div>
+      <div class="desktop-nav__group desktop-nav__group--right">
+        <a href="#backstage">Backstage</a>
+        <a href="#book">Book</a>
+        <a href="#collections">Posters</a>
+        <a href="#gifts">Gifts</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+    <span class="nav-pill" aria-hidden="true"></span>
+
+    <div class="header-actions">
+      <a class="account-button" href="#footer" aria-label="Cuenta">
+        <img src="assets/header-account.png" alt="">
+      </a>
+      <button class="cart-button" type="button" aria-label="Abrir carrito" aria-controls="cart-drawer" aria-expanded="false">
+        <img src="assets/header-cart.png" alt="">
+      </button>
+      <button class="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__close" aria-hidden="true">×</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil" aria-hidden="true" inert>
+    <div class="mobile-menu__links">
+      <a href="#gifts"><span>New arrival</span></a>
+      <a href="#collections"><span>Photographies</span></a>
+      <a href="#collections"><span>Collections</span></a>
+      <a href="#backstage"><span>Backstage</span></a>
+      <a href="#book"><span>Book</span></a>
+      <a href="#collections"><span>Posters</span></a>
+      <a href="#gifts"><span>Gifts</span></a>
+      <a href="#about"><span>About</span></a>
+    </div>
+  </nav>
+
+  <!-- Drawer de carrito visual, equivalente al panel Shopify de la página real. -->
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Tu carrito" aria-hidden="true" inert>
+    <div class="cart-drawer__header">
+      <h2>Your cart</h2>
+      <button type="button" class="cart-drawer__close" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-drawer__body">
+      <p>Your cart is empty.</p>
+      <a href="#gifts" class="cart-drawer__shop">Discover the gifts</a>
+    </div>
+  </aside>
+  <div class="cart-backdrop" aria-hidden="true"></div>
+
+  <!-- El cursor decorativo sólo se activa para ratón fino. -->
+  <div class="custom-cursor" aria-hidden="true">
+    <span class="cursor-dot">Discover</span>
+    <i class="cursor-corner cursor-corner--tl"></i>
+    <i class="cursor-corner cursor-corner--tr"></i>
+    <i class="cursor-corner cursor-corner--bl"></i>
+    <i class="cursor-corner cursor-corner--br"></i>
+  </div>
+
+  <main id="top">
+    <!-- Hero: una pila de fotografías se abre desde un clip poligonal central. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="sr-only" id="hero-title">Patricia Faure — Fine Art Photography</h1>
+      <div class="hero__back-title" data-reveal="title">
+        <span>Fine</span><span>Art</span>
+      </div>
+      <div class="corner-frame hero__corners" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <div class="hero__stack">
+        <div class="hero__ghost hero__ghost--one"><img src="assets/collection-a.png" alt=""></div>
+        <div class="hero__ghost hero__ghost--two"><img src="assets/collection-b.png" alt=""></div>
+        <div class="hero__ghost hero__ghost--three"><img src="assets/book.png" alt=""></div>
+        <div class="hero__photo" data-parallax="0.16">
+          <img src="assets/hero-desktop.png" alt="Fotografía editorial de la colección Patricia Faure">
+        </div>
+      </div>
+      <div class="hero__marquees">
+        <div class="marquee marquee--red">
+          <div class="marquee__track">
+            <span>No ia. · No fake bodies. · No big lips. · No blabla. ·</span>
+            <span aria-hidden="true">No ia. · No fake bodies. · No big lips. · No blabla. ·</span>
+          </div>
+        </div>
+        <div class="marquee marquee--yellow marquee--reverse">
+          <div class="marquee__track">
+            <span>Free women · Free women · Free women · Free women ·</span>
+            <span aria-hidden="true">Free women · Free women · Free women · Free women ·</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- El hover muestra una composición de tres imágenes por colección. -->
+    <section class="collections section-yellow" id="collections" aria-labelledby="collections-title">
+      <div class="section-heading">
+        <div class="corner-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h2 class="display display--xl" id="collections-title" data-reveal="title">Collections</h2>
+      </div>
+
+      <div class="collection-list">
+        <a class="collection-item" href="#gifts" data-cursor-card>
+          <small>01</small><h3 data-reveal="title">French Riviera</h3>
+          <span class="collection-collage" aria-hidden="true">
+            <img src="assets/collection-a.png" alt=""><img src="assets/hero-desktop.png" alt=""><img src="assets/collection-b.png" alt="">
+          </span>
+        </a>
+        <a class="collection-item collection-item--mirror" href="#gifts" data-cursor-card>
+          <small>02</small><h3 data-reveal="title">French Alps</h3>
+          <span class="collection-collage" aria-hidden="true">
+            <img src="assets/collection-b.png" alt=""><img src="assets/book.png" alt=""><img src="assets/collection-a.png" alt="">
+          </span>
+        </a>
+        <a class="collection-item" href="#gifts" data-cursor-card>
+          <small>03</small><h3 data-reveal="title">Sporting Life</h3>
+          <span class="collection-collage" aria-hidden="true">
+            <img src="assets/book.png" alt=""><img src="assets/full-photo.png" alt=""><img src="assets/collection-b.png" alt="">
+          </span>
+        </a>
+        <a class="collection-item collection-item--mirror" href="#gifts" data-cursor-card>
+          <small>04</small><h3 data-reveal="title">Free Women</h3>
+          <span class="collection-collage" aria-hidden="true">
+            <img src="assets/portrait.png" alt=""><img src="assets/book.png" alt=""><img src="assets/collection-a.png" alt="">
+          </span>
+        </a>
+        <a class="collection-item" href="#gifts" data-cursor-card>
+          <small>05</small><h3 data-reveal="title">On the Road</h3>
+          <span class="collection-collage" aria-hidden="true">
+            <img src="assets/full-photo.png" alt=""><img src="assets/collection-a.png" alt=""><img src="assets/hero-desktop.png" alt="">
+          </span>
+        </a>
+        <a class="collection-item collection-item--mirror" href="#gifts" data-cursor-card>
+          <small>06</small><h3 data-reveal="title">Poolside &amp; Seaside</h3>
+          <span class="collection-collage" aria-hidden="true">
+            <img src="assets/hero-desktop.png" alt=""><img src="assets/collection-b.png" alt=""><img src="assets/book.png" alt="">
+          </span>
+        </a>
+        <a class="collection-item" href="#gifts"><small>07</small><h3 data-reveal="title">Safe Trips</h3></a>
+        <a class="collection-item" href="#gifts"><small>08</small><h3 data-reveal="title">Monochrome</h3></a>
+        <a class="collection-item" href="#gifts"><small>09</small><h3 data-reveal="title">Wild Her</h3></a>
+      </div>
+
+      <a class="round-cta" href="#backstage" data-reveal="circle">
+        <span>All collections</span><svg viewBox="0 0 140 8" aria-hidden="true"><path d="M1 4 138 1 5 7 118 4"/></svg>
+      </a>
+    </section>
+
+    <section class="backstage" id="backstage" aria-labelledby="backstage-title">
+      <h2 class="display display--xl backstage__title" id="backstage-title">
+        <span data-reveal="title">Back</span><span data-reveal="title">Stage</span>
+      </h2>
+      <div class="backstage__media">
+        <img src="assets/backstage.png" alt="Escena detrás de cámaras" data-parallax="0.08">
+        <a class="round-cta round-cta--red" href="#book" data-reveal="circle">
+          <span>Discover<br>the backstage</span>
+          <svg viewBox="0 0 140 8" aria-hidden="true"><path d="M1 4 138 1 5 7 118 4"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="book__panel">
+        <div class="book__word" aria-hidden="true"><span data-reveal="title">Bo</span><span data-reveal="title">ok</span></div>
+        <header class="book__header">
+          <p>Editorial No. 01</p>
+          <h2 class="display display--lg" id="book-title" data-reveal="title">Free Women</h2>
+        </header>
+        <blockquote class="book__quote book__quote--one" data-typewriter>“My ambition is to be married with 2 kids &amp; washing machine”</blockquote>
+        <blockquote class="book__quote book__quote--two" data-typewriter>“I fuck on the first date”</blockquote>
+        <div class="book__image" data-parallax="0.12"><img src="assets/book.png" alt="Libro Free Women"></div>
+        <a class="round-cta round-cta--red book__cta" href="#gifts" data-reveal="circle">
+          <span>Order now</span>
+          <svg viewBox="0 0 140 8" aria-hidden="true"><path d="M1 4 138 1 5 7 118 4"/></svg>
+          <small>“I need money for my fees”</small>
+        </a>
+      </div>
+      <div class="marquee marquee--red">
+        <div class="marquee__track"><span>Order now · Order now · Order now ·</span><span>Order now · Order now · Order now ·</span></div>
+      </div>
+      <div class="marquee marquee--yellow marquee--reverse">
+        <div class="marquee__track"><span>Free women · Free women ·</span><span>Free women · Free women ·</span></div>
+      </div>
+    </section>
+
+    <section class="full-photo" aria-label="Fotografía editorial">
+      <img src="assets/full-photo.png" alt="Fotografía de playa de Patricia Faure" data-parallax="0.1">
+    </section>
+
+    <section class="manifesto" aria-label="Manifiesto">
+      <p class="display display--xl" data-reveal="title">No ia.</p>
+      <p class="display display--xl" data-reveal="title">No make up.</p>
+      <p class="display display--xl" data-reveal="title">No fake body.</p>
+      <p class="display display--xl" data-reveal="title">No big lips.</p>
+      <p class="display display--xl" data-reveal="title">No diva.</p>
+      <p class="display display--xl" data-reveal="title">No blabla.</p>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="marquee marquee--red marquee--tilted"><div class="marquee__track"><span>About me · About me · About me ·</span><span>About me · About me · About me ·</span></div></div>
+      <div class="about__panel">
+        <blockquote data-typewriter>“Mon secret beauté ? m’assoir à côté d’une moche”</blockquote>
+        <div class="about__photo" data-reveal="photo" data-parallax="0.1">
+          <img src="assets/portrait.png" alt="Retrato de Patricia Faure">
+        </div>
+        <div class="about__titles">
+          <div class="corner-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h2 class="display display--xl" id="about-title"><span data-reveal="title">About</span><span data-reveal="title">Me</span></h2>
+        </div>
+        <a class="round-cta round-cta--yellow" href="#footer" data-reveal="circle">
+          <span>You want<br>my number?</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Las tarjetas reutilizan una columna desplazada para conservar el ritmo irregular. -->
+    <section class="gifts" id="gifts" aria-labelledby="gifts-title">
+      <h2 class="display display--xl" id="gifts-title" data-reveal="title">Gifts</h2>
+      <div class="product-grid">
+        <article class="product-card product-card--portrait" data-reveal="card" data-cursor-card>
+          <a href="#footer"><div class="product-card__image"><img src="assets/product-1.png" alt="Puzzle Emmanuelle"><b>01</b><em>Sold out</em></div><div><h3>Puzzle Emmanuelle</h3><p>$100</p></div></a>
+        </article>
+        <article class="product-card product-card--portrait" data-reveal="card" data-cursor-card>
+          <a href="#footer"><div class="product-card__image"><img src="assets/product-2.png" alt="Puzzle LUI"><b>02</b><em>Sold out</em></div><div><h3>Puzzle LUI</h3><p>$100</p></div></a>
+        </article>
+        <article class="product-card product-card--portrait" data-reveal="card" data-cursor-card>
+          <a href="#footer"><div class="product-card__image"><img src="assets/product-3.png" alt="Puzzle La Skieuse"><b>03</b><em>Sold out</em></div><div><h3>Puzzle La Skieuse</h3><p>$100</p></div></a>
+        </article>
+        <article class="product-card product-card--landscape" data-reveal="card" data-cursor-card>
+          <a href="#footer"><div class="product-card__image"><img src="assets/product-4.png" alt="Free Men Candle"><b>04</b><em class="coming">Coming soon</em></div><div><h3>Free Men Candle</h3><p>$67</p></div></a>
+        </article>
+        <article class="product-card product-card--landscape" data-reveal="card" data-cursor-card>
+          <a href="#footer"><div class="product-card__image"><img src="assets/product-5.png" alt="Indiana Matchbox"><b>05</b><em class="coming">Coming soon</em></div><div><h3>Indiana Matchbox</h3><p>$19</p></div></a>
+        </article>
+        <article class="product-card product-card--landscape" data-reveal="card" data-cursor-card>
+          <a href="#footer"><div class="product-card__image"><img src="assets/product-6.png" alt="Red Stray Matchbox"><b>06</b><em class="coming">Coming soon</em></div><div><h3>Red Stray Matchbox</h3><p>$19</p></div></a>
+        </article>
+      </div>
+      <a class="round-cta round-cta--red" href="#footer" data-reveal="circle"><span>All gifts</span></a>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer__top">
+      <div class="footer__menus">
+        <div>
+          <h2>Sitemap</h2>
+          <a href="#collections">Photographies</a><a href="#backstage">Backstage</a><a href="#about">Press &amp; galleries</a><a href="#book">Free Women</a>
+        </div>
+        <div>
+          <h2>Customer care</h2>
+          <a href="#footer">FAQ</a><a href="#footer">Shipping &amp; delivery</a><a href="#footer">Size guide</a>
+        </div>
+        <div>
+          <h2>Contact us</h2>
+          <a href="mailto:hello@patriciafaure.com">• hello@patriciafaure.com</a>
+        </div>
+      </div>
+      <div class="footer__circles">
+        <a href="https://www.instagram.com/patriciafaurephotography" target="_blank" rel="noreferrer"><span>Instagram</span></a>
+        <a href="#footer"><span>Join my heroine’s family</span></a>
+        <a href="#footer"><span>Book a shooting</span></a>
+      </div>
+    </div>
+    <div class="footer__legal"><span>Terms &amp; conditions</span><button type="button">Cookie settings</button><span>Copyright 2026</span><span>Made by Akaru</span></div>
+    <div class="footer__wordmark">Patricia Faure</div>
+    <div class="footer__mark" aria-hidden="true">PF</div>
+  </footer>
+
+  <!-- Mismas versiones identificadas en el bundle original. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
